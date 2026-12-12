@@ -387,9 +387,9 @@ function alOrientacion(ev){
   var dAlfa=ev.alpha-giro.alfa0;
   while(dAlfa>180)dAlfa-=360;while(dAlfa<-180)dAlfa+=360;
   giro.yawObj=jugador.yawBase!==undefined?jugador.yawBase:giro.yawObj;
-  giro.yawObj=giro.yawCal - dAlfa*Math.PI/180;
+  giro.yawObj=giro.yawCal + dAlfa*Math.PI/180;
   var dBeta=((ev.beta===null?giro.beta0:ev.beta)-giro.beta0)*Math.PI/180;
-  giro.pitchObj=Math.max(-1.15,Math.min(1.15,giro.pitchCal - dBeta));
+  giro.pitchObj=Math.max(-1.15,Math.min(1.15,giro.pitchCal + dBeta));
 }
 function activarGiro(){
   var aviso=document.getElementById('avisoGiro');
